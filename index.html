@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wanderlust 2026 - Calendar Creator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Oswald', 'sans-serif'],
+            },
+            colors: {
+              paper: '#fdfbf7',
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      /* Global color preservation */
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+
+      /* Custom scrollbar for the sidebar */
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Print Optimization */
+      @media print {
+        @page {
+          size: A4 landscape;
+          margin: 0;
+        }
+
+        body, html {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          color-adjust: exact !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          width: 297mm;
+          height: 210mm;
+        }
+
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          color-adjust: exact !important;
+        }
+
+        .no-print {
+          display: none !important;
+        }
+
+        .break-after-page {
+          page-break-after: always !important;
+          break-after: page !important;
+        }
+
+        /* Show only printable area */
+        body > *:not(#root) {
+          display: none !important;
+        }
+
+        #root {
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+
+        #printable-area {
+          display: block !important;
+          width: 297mm !important;
+          max-width: none !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          overflow: visible !important;
+          background: white !important;
+        }
+
+        /* Ensure each page is exactly A4 landscape when printing with margins */
+        #printable-area > div {
+          width: 280mm !important;
+          height: 200mm !important;
+          min-height: 200mm !important;
+          margin: 5mm auto !important;
+          padding: 0 !important;
+          page-break-after: always !important;
+          page-break-inside: avoid !important;
+          flex-shrink: 0 !important;
+          box-shadow: none !important;
+          border-radius: 0 !important;
+        }
+
+        #printable-area > div:last-child {
+          page-break-after: auto !important;
+        }
+
+        /* Force all nested elements to print size */
+        #printable-area * {
+          max-width: 100% !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-stone-50 text-stone-900">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
